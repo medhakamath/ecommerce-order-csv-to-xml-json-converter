@@ -2,7 +2,7 @@
 
 Convert raw Shopify, WooCommerce, and Stripe order exports (CSV or JSON) into normalized accounting JSON, CSV, or XML payloads with automatic subtotal, tax (VAT/GST), and gross revenue summaries.
 
-🔗 **Get your free API key:** [E-Commerce & Accounting Format Converter on RapidAPI](YOUR_RAPIDAPI_LISTING_URL) *(100 free requests/month)*
+🔗 **Get your free API key:** [E-Commerce & Accounting Format Converter on RapidAPI](https://rapidapi.com/medhakamath/api/e-commerce-accounting-format-converter) *(100 free requests/month)*
 
 ## Endpoints
 - **`POST /v1/normalize-orders`** — Standardizes messy order CSV/JSON columns and calculates net, tax, shipping, and gross totals.
