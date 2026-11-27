@@ -1,56 +1,39 @@
-# ecommerce-order-csv-to-xml-json-converter
+# E-commerce & Accounting Format Converter (Python SDK)
 
-Convert raw Shopify, WooCommerce, and Stripe order exports (CSV or JSON) into normalized accounting JSON, CSV, or XML payloads with automatic subtotal, tax (VAT/GST), and gross revenue summaries.
+Normalize raw e-commerce CSV orders and convert data between CSV, JSON, and XML in Python using the [E-commerce & Accounting Format Converter API](https://rapidapi.com/medhakamath/api/e-commerce-accounting-format-converter).
 
-🔗 **Get your free API key:** [E-Commerce & Accounting Format Converter on RapidAPI](https://rapidapi.com/medhakamath/api/e-commerce-accounting-format-converter) *(100 free requests/month)*
-
-## Endpoints
-- **`POST /v1/normalize-orders`** — Standardizes messy order CSV/JSON columns and calculates net, tax, shipping, and gross totals.
-- **`POST /v1/convert-format`** — Converts structured records cleanly between JSON, CSV, and XML for ERP, Tally, or QuickBooks imports.
-
-## Quick Start (Python)
-
-```python
-import requests
-
-url = "https://YOUR_RAPIDAPI_HOST/v1/normalize-orders"
-
-payload = {
-"csv_data": "order_id,date,customer_email,subtotal,tax,shipping,currency\nORD-1001,2026-11-15,buyer@example.com,120.00,12.00,5.00,USD",
-"default_tax_rate": 0.0
-}
-
-headers = {
-"content-type": "application/json",
-"x-rapidapi-key": "YOUR_RAPIDAPI_KEY",
-"x-rapidapi-host": "YOUR_RAPIDAPI_HOST"
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
+## Installation
+```bash
+pip install ecommerce-accounting-converter
 ```
 
-## Sample Response
+## Quick Start
+1. Get a free API key from [RapidAPI](https://rapidapi.com/medhakamath/api/e-commerce-accounting-format-converter).
+2. Run either endpoint in a few lines of Python:
 
-```json
-{
-"summary": {
-"order_count": 1,
-"total_net_sales": 120.0,
-"total_tax_collected": 12.0,
-"total_gross_revenue": 137.0
-},
-"accounting_entries": [
-{
-"order_id": "ORD-1001",
-"date": "2026-11-15",
-"customer_email": "buyer@example.com",
-"currency": "USD",
-"net_subtotal": 120.0,
-"tax_amount": 12.0,
-"shipping_amount": 5.0,
-"gross_total": 137.0
-}
-]
-}
+```python
+from ecommerce_accounting_converter import EcommerceAccountingClient
+
+client = EcommerceAccountingClient(api_key="YOUR_RAPIDAPI_KEY")
+
+# 1. Normalize raw e-commerce CSV orders
+csv_orders = """order_id,date,customer_email,subtotal,tax,shipping,currency
+ORD-1001,2026-11-15,buyer@example.com,120.00,12.00,5.00,USD
+ORD-1002,2026-11-15,jane@example.com,85.50,8.55,0.00,USD"""
+
+normalized = client.normalize_orders(csv_data=csv_orders, default_tax_rate=0)
+print(normalized)
+
+# 2. Convert CSV data into XML
+raw_csv = """order_id,amount,status
+ORD-101,149.99,paid
+ORD-102,75.00,paid"""
+
+converted = client.convert_format(
+    data=raw_csv,
+    source_format="csv",
+    target_format="xml",
+    root_tag="orders"
+)
+print(converted)
 ```
