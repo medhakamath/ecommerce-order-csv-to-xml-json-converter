@@ -3,7 +3,7 @@
 Convert raw Shopify, WooCommerce, and Stripe order exports (CSV or JSON) into normalized accounting JSON, CSV, or XML payloads with automatic subtotal, tax (VAT/GST), and gross revenue summaries—ideal for Zapier, Make, n8n workflows, and ERP/accounting integrations (QuickBooks, Xero, Zoho Books, Tally).
 
 * 🔗 **Get your free API key:** [E-Commerce & Accounting Format Converter on RapidAPI](https://rapidapi.com/medhakamath/api/e-commerce-accounting-format-converter) *(100 free requests/month)*
-* 📦 **Official Python SDK (PyPI):** [ecommerce-accounting-converter on PyPI](https://pypi.org)
+* 📦 **Official Python SDK (PyPI):** [ecommerce-accounting-converter on PyPI](https://pypi.org/project/ecommerce-accounting-converter/)
 
 ---
 
